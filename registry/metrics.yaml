@@ -515,6 +515,9 @@ groups:
     attributes:
       - ref: ourios.query.kind
         requirement_level: required
+      - ref: ourios.query.completeness
+        requirement_level:
+          conditionally_required: If the query returned an answer.
 
   - id: metric.ourios.query.row_groups
     type: metric

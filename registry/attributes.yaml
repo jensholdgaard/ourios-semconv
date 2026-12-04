@@ -365,6 +365,27 @@ groups:
                 parse); carries `error.type`.
         stability: development
         brief: The kind of query served by the querier endpoint (RFC 0016).
+      - id: ourios.query.completeness
+        type:
+          members:
+            - id: complete
+              value: "complete"
+              stability: development
+              brief: Every part of the store and every tail the query needed was read.
+            - id: partial
+              value: "partial"
+              stability: development
+              brief: >
+                The answer names Parquet or tail groups it could not read
+                (RFC 0065 §6.7, B17); returned only when the query does not
+                require a complete answer.
+        stability: development
+        brief: Whether a query's answer covers everything it should have read.
+        note: >
+          A partial answer is returned in place of a failure during an
+          object-store outage or when a tail replica cannot be read; the
+          response names what is missing. Use the ratio of `partial` to all
+          answered queries to see how often answers are incomplete.
       - id: ourios.query.row_group.state
         type:
           members:
