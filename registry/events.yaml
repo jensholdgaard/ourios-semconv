@@ -604,6 +604,23 @@ groups:
     attributes:
       - ref: ourios.sink.flush.trigger
         requirement_level: recommended
+  - id: event.ourios.receiver.publish.observer.error
+    type: event
+    name: ourios.receiver.publish.observer.error
+    stability: development
+    brief: >
+      An observer the publish path tells of each file it stored failed
+      on one file, which is stored and durable: the publish goes on and
+      the file's other partitions are published or requeued as before.
+      What the observer does for that file did not happen; for the
+      replicated WAL's flusher, the file's published entry (RFC 0065
+      §6.7) is not proposed, so its rows stay served from the tail until
+      a checkpoint passes them. The message names the file.
+    note: >
+      `error.type` is `panic`. Any occurrence is a defect in the observer.
+    attributes:
+      - ref: error.type
+        requirement_level: required
   # Listener lifecycle (ourios-serving; RFC 0030 TLS listeners, #791's
   # listener deadlines).
   - id: event.ourios.server.listener.accept.error
