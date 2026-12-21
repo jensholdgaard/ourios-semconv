@@ -157,6 +157,24 @@ groups:
       - ref: ourios.wal.group
         requirement_level:
           conditionally_required: If and only if the component is not `vote_log`.
+  - id: event.ourios.wal.replication.published_entry.dropped
+    type: event
+    name: ourios.wal.replication.published_entry.dropped
+    stability: development
+    brief: >
+      A replication group's flusher stored a file but will not propose its
+      published entry (RFC 0065 §6.7), because the entries still waiting
+      to reach the group's leader fill their bound.
+    note: >
+      Emitted at severity WARN for each file whose entry is dropped, while
+      the flusher cannot reach a leader that takes its proposals. Nothing
+      is lost: the file is stored and durable, and the tail replicas keep
+      serving its rows until a checkpoint passes them, the querier
+      counting each position once (RFC 0065 §6.6). The log body names the
+      file.
+    attributes:
+      - ref: ourios.wal.group
+        requirement_level: required
   - id: event.ourios.wal.replication.publication.held
     type: event
     name: ourios.wal.replication.publication.held
